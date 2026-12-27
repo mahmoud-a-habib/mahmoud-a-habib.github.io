@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Ahmed Habib — IT Engineer, AI Agents &amp; Automation</title>
+<meta name="description" content="IT Engineer building AI agents and workflow automation (n8n, Make.com) and production web/mobile systems. Built a CRM used by 150+ users.">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --bg-soft:#111113;
+    --card:#141416;
+    --card-hover:#1a1a1d;
+    --line:#26262a;
+    --gold:#c9a45c;
+    --gold-bright:#e3c37e;
+    --gold-dim:rgba(201,164,92,.14);
+    --text:#f2efe9;
+    --muted:#a8a49b;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold-bright);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(10,10,11,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-weight:700;letter-spacing:.04em;color:var(--text)}
+  .brand span{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;font-size:.92rem}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--gold-bright);text-decoration:none}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:84px 0 56px;text-align:center;position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(201,164,92,.13),transparent 70%);
+  }
+  .avatar{
+    width:128px;height:128px;border-radius:50%;
+    border:2px solid var(--gold);
+    box-shadow:0 0 0 6px var(--gold-dim),0 18px 40px rgba(0,0,0,.55);
+    object-fit:cover;position:relative;
+  }
+  .hero h1{font-size:clamp(2rem,5.4vw,3.2rem);font-weight:800;letter-spacing:-.01em;margin-top:26px;position:relative}
+  .hero .title{color:var(--gold);font-size:clamp(1.05rem,2.6vw,1.35rem);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;position:relative}
+  .hero .summary{color:var(--muted);max-width:680px;margin:20px auto 0;font-size:1.06rem;position:relative}
+  .hero .location{color:var(--muted);font-size:.95rem;margin-top:14px;position:relative}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px;position:relative}
+  .btn{
+    display:inline-block;padding:12px 28px;border-radius:999px;font-weight:600;font-size:.98rem;
+    transition:transform .15s ease,background .15s ease,color .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#141005}
+  .btn-gold:hover{background:var(--gold-bright)}
+  .btn-ghost{border:1px solid var(--gold);color:var(--gold-bright);background:transparent}
+  .btn-ghost:hover{background:var(--gold-dim)}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    padding:34px 0 10px;
+  }
+  .stat{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 16px;text-align:center;
+  }
+  .stat .num{font-size:1.9rem;font-weight:800;color:var(--gold-bright);line-height:1.15}
+  .stat .label{color:var(--muted);font-size:.9rem;margin-top:6px}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:420px){.stats{grid-template-columns:1fr}}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 8px}
+  .section-head{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+  .section-head h2{font-size:1.65rem;font-weight:750;white-space:nowrap}
+  .section-head::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent)}
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.projects{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;display:flex;flex-direction:column;gap:12px;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .card:hover{background:var(--card-hover);border-color:rgba(201,164,92,.45);transform:translateY(-3px)}
+  .card h3{font-size:1.18rem;font-weight:700;line-height:1.35}
+  .card p{color:var(--muted);font-size:.97rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:.78rem;font-weight:600;letter-spacing:.02em;
+    color:var(--gold-bright);background:var(--gold-dim);
+    border:1px solid rgba(201,164,92,.35);border-radius:999px;padding:3px 11px;
+  }
+  .card .repo-link{font-weight:600;font-size:.95rem}
+  .card .repo-link::after{content:" \2192"}
+
+  /* ---------- Timeline ---------- */
+  .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:30px;display:flex;flex-direction:column;gap:34px}
+  .job{position:relative}
+  .job::before{
+    content:"";position:absolute;left:-38px;top:7px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--gold);
+  }
+  .job h3{font-size:1.12rem;font-weight:700}
+  .job .where{color:var(--gold-bright);font-weight:600}
+  .job .when{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .job p{color:var(--muted);font-size:.97rem;margin-top:8px;max-width:760px}
+  .earlier{color:var(--muted);font-size:.97rem}
+
+  /* ---------- Skills ---------- */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;
+    padding:8px 18px;font-size:.94rem;font-weight:550;
+  }
+  .skill:hover{border-color:rgba(201,164,92,.5);color:var(--gold-bright)}
+
+  /* ---------- Education ---------- */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.edu{grid-template-columns:1fr}}
+  .edu .card p{flex:none}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:80px;border-top:1px solid var(--line);
+    padding:40px 0 48px;text-align:center;color:var(--muted);font-size:.95rem;
+  }
+  footer .foot-links{display:flex;gap:28px;justify-content:center;margin-bottom:14px;font-weight:600}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">Mahmoud <span>Habib</span></div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="https://github.com/mahmoud-a-habib">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="avatar" src="https://github.com/mahmoud-a-habib.png" alt="Mahmoud Ahmed Habib">
+    <h1>Mahmoud Ahmed Habib</h1>
+    <div class="title">IT Engineer — AI Agents &amp; Automation</div>
+    <p class="summary">
+      I build AI agents and workflow automation with n8n and Make.com, and production
+      web and mobile systems used by real teams every day.
+    </p>
+    <div class="location">Mokattam, Cairo, Egypt</div>
+    <div class="btns">
+      <a class="btn btn-gold" href="https://github.com/mahmoud-a-habib">View GitHub</a>
+      <a class="btn btn-ghost" href="mailto:Mahmoudahmedhabiib1996@gmail.com">Email Me</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num">150+</div><div class="label">users on the CRM I run</div></div>
+    <div class="stat"><div class="num">~4,000</div><div class="label">leads / month, captured &amp; distributed automatically</div></div>
+    <div class="stat"><div class="num">10 min</div><div class="label">daily report that used to take a full workday</div></div>
+    <div class="stat"><div class="num">6</div><div class="label">buildings tracked in my expense app</div></div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><h2>Featured Projects</h2></div>
+    <div class="projects">
+
+      <article class="card">
+        <h3>AI Customer Success &amp; Complaint Resolution Platform</h3>
+        <p>An AI decision agent built on n8n that reads customer history and refund/SLA policies,
+           classifies support tickets by category, priority and sentiment, auto-replies to simple
+           cases, and pauses high-priority or large-refund cases for human approval — with Telegram
+           manager alerts and scheduled follow-up calls.</p>
+        <div class="tags"><span class="tag">n8n</span><span class="tag">AI Agents</span><span class="tag">JavaScript</span><span class="tag">Telegram</span><span class="tag">Google Workspace</span></div>
+        <a class="repo-link" href="https://github.com/mahmoud-a-habib/ai-customer-success-platform">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <h3>Real-Estate CRM</h3>
+        <p>Production CRM used by 150+ users, processing about 4,000 leads per month. Automated lead
+           capture from Facebook Lead Ads, Google Forms and WhatsApp, round-robin distribution with
+           instant notifications, role-based access, and mandatory two-factor authentication for
+           privileged accounts.</p>
+        <div class="tags"><span class="tag">Supabase</span><span class="tag">n8n</span><span class="tag">Make.com</span><span class="tag">JavaScript</span><span class="tag">Automation</span></div>
+        <a class="repo-link" href="https://github.com/mahmoud-a-habib/real-estate-crm">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <h3>Lead Automation Demo</h3>
+        <p>A runnable Python simulation of the lead pipeline behind the CRM: incoming leads are
+           validated and deduplicated, assigned round-robin to agents with daily caps, and each
+           assignment fires an instant notification. Clone it and run it in one command.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span><span class="tag">Lead Management</span></div>
+        <a class="repo-link" href="https://github.com/mahmoud-a-habib/lead-automation-demo">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <h3>Daily Report Generator</h3>
+        <p>Runnable Python tool that turns a daily sales-activity CSV into a clean Markdown report
+           with per-agent and per-project rates. It mirrors the reporting automation that cut a
+           full workday of manual reporting down to 10 minutes.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Reporting</span><span class="tag">CSV</span><span class="tag">Automation</span></div>
+        <a class="repo-link" href="https://github.com/mahmoud-a-habib/daily-report-generator">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <h3>Crew Training &amp; Qualification Tracker</h3>
+        <p>Progressive web app for tracking airline crew training certificates and expiry dates,
+           with restricted access, Google Sheets sync, automated expiry email alerts and Excel
+           export matching the operations team's existing layout.</p>
+        <div class="tags"><span class="tag">PWA</span><span class="tag">JavaScript</span><span class="tag">Google Sheets</span><span class="tag">Cloudflare</span></div>
+        <a class="repo-link" href="https://github.com/mahmoud-a-habib/crew-training-tracker">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <h3>Expense Tracker</h3>
+        <p>Mobile and web expense tracker for construction projects across 6 buildings: materials
+           and labour expenses, invoice-photo attachments, PIN-approved entries, per-building
+           dashboards, received-payment tracking and Excel export.</p>
+        <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">Google Apps Script</span></div>
+        <a class="repo-link" href="https://github.com/mahmoud-a-habib/expense-tracker-app">View on GitHub</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><h2>Experience</h2></div>
+    <div class="timeline">
+
+      <div class="job">
+        <h3>IT Engineer <span class="where">· Five&amp;Co</span></h3>
+        <div class="when">Feb 2026 – Present</div>
+        <p>Run and develop the company CRM used by 150+ users; automated lead capture and
+           round-robin distribution with Make.com and n8n; administer Asterisk VoIP and
+           Linux/Windows servers; automated the daily reporting workflow from a full
+           workday to 10 minutes.</p>
+      </div>
+
+      <div class="job">
+        <h3>IT &amp; Digital Marketing (Outsourced) <span class="where">· MH Constructions</span></h3>
+        <div class="when">Nov 2025 – Present</div>
+        <p>Built the expense tracker app used across 6 buildings, the company portfolio,
+           and part of the social media and advertising work.</p>
+      </div>
+
+      <div class="job">
+        <h3>Operations <span class="where">· Elite / Medix</span></h3>
+        <div class="when">Jun 2023 – Oct 2025</div>
+        <p>Supplies and facilities operations for administrative buildings: rentals,
+           maintenance follow-up, and bank dealings.</p>
+      </div>
+
+      <div class="job">
+        <p class="earlier"><strong>Earlier:</strong> Coordinator at Breadfast (2021–2022) ·
+           Rider Captain at Otlob (2019–2020) · Social Media Specialist at Vezeeta (2018–2019).</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><h2>Skills</h2></div>
+    <div class="skills">
+      <span class="skill">AI Automation</span>
+      <span class="skill">Artificial Intelligence</span>
+      <span class="skill">AI Tools</span>
+      <span class="skill">n8n</span>
+      <span class="skill">Make.com</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">TypeScript</span>
+      <span class="skill">React Native / Expo</span>
+      <span class="skill">Supabase</span>
+      <span class="skill">PHP / Laravel</span>
+      <span class="skill">Asterisk VoIP</span>
+      <span class="skill">Linux</span>
+      <span class="skill">Windows Server</span>
+      <span class="skill">Microsoft Office</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><h2>Education &amp; Certification</h2></div>
+    <div class="edu">
+      <article class="card">
+        <h3>B.Sc. Computer Science</h3>
+        <p>Modern Academy in Maadi</p>
+      </article>
+      <article class="card">
+        <h3>Agentic AI &amp; Automation</h3>
+        <p>Certified — Space Code Academy</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/mahmoud-a-habib">GitHub</a>
+      <a href="mailto:Mahmoudahmedhabiib1996@gmail.com">Mahmoudahmedhabiib1996@gmail.com</a>
+    </div>
+    <div>Mahmoud Ahmed Habib · Mokattam, Cairo, Egypt</div>
+  </div>
+</footer>
+
+</body>
+</html>
