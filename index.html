@@ -103,6 +103,11 @@
     transition:background .15s ease,border-color .15s ease,transform .15s ease;
   }
   .card:hover{background:var(--card-hover);border-color:rgba(201,164,92,.45);transform:translateY(-3px)}
+  .card-img{
+    width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;
+    border-radius:10px;border:1px solid var(--line);display:block;
+    background:var(--bg-soft);
+  }
   .card h3{font-size:1.18rem;font-weight:700;line-height:1.35}
   .card p{color:var(--muted);font-size:.97rem;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -195,6 +200,7 @@
     <div class="projects">
 
       <article class="card">
+        <img class="card-img" loading="lazy" src="https://raw.githubusercontent.com/mahmoud-a-habib/ai-customer-success-platform/main/screenshots/01-dashboard.png" alt="AI Customer Success Platform support dashboard with demo tickets">
         <h3>AI Customer Success &amp; Complaint Resolution Platform</h3>
         <p>An AI decision agent built on n8n that reads customer history and refund/SLA policies,
            classifies support tickets by category, priority and sentiment, auto-replies to simple
@@ -205,6 +211,7 @@
       </article>
 
       <article class="card">
+        <img class="card-img" loading="lazy" src="https://raw.githubusercontent.com/mahmoud-a-habib/real-estate-crm/main/screenshots/01-dashboard.png" alt="Real-Estate CRM dashboard in demo mode with fictional sample data">
         <h3>Real-Estate CRM</h3>
         <p>Production CRM used by 150+ users, processing about 4,000 leads per month. Automated lead
            capture from Facebook Lead Ads, Google Forms and WhatsApp, round-robin distribution with
@@ -215,6 +222,7 @@
       </article>
 
       <article class="card">
+        <img class="card-img" loading="lazy" src="images/lead-automation-demo.png" alt="Lead Automation Demo — dedupe, round-robin assignment and instant notifications">
         <h3>Lead Automation Demo</h3>
         <p>A runnable Python simulation of the lead pipeline behind the CRM: incoming leads are
            validated and deduplicated, assigned round-robin to agents with daily caps, and each
@@ -224,6 +232,7 @@
       </article>
 
       <article class="card">
+        <img class="card-img" loading="lazy" src="images/daily-report-generator.png" alt="Daily Report Generator — Python tool that turns a CSV into a Markdown report">
         <h3>Daily Report Generator</h3>
         <p>Runnable Python tool that turns a daily sales-activity CSV into a clean Markdown report
            with per-agent and per-project rates. It mirrors the reporting automation that cut a
@@ -233,6 +242,7 @@
       </article>
 
       <article class="card">
+        <img class="card-img" loading="lazy" src="https://raw.githubusercontent.com/mahmoud-a-habib/crew-training-tracker/main/screenshots/01-dashboard.png" alt="Crew Training Tracker dashboard with demo crew certificate data">
         <h3>Crew Training &amp; Qualification Tracker</h3>
         <p>Progressive web app for tracking airline crew training certificates and expiry dates,
            with restricted access, Google Sheets sync, automated expiry email alerts and Excel
@@ -242,6 +252,7 @@
       </article>
 
       <article class="card">
+        <img class="card-img" loading="lazy" src="https://raw.githubusercontent.com/mahmoud-a-habib/expense-tracker-app/main/screenshots/03-expense-values.png" alt="Expense Tracker app new-expense screen with materials and labour values">
         <h3>Expense Tracker</h3>
         <p>Mobile and web expense tracker for construction projects across 6 buildings: materials
            and labour expenses, invoice-photo attachments, PIN-approved entries, per-building
